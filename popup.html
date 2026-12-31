@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>思考蓝圈设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <span class="dot"></span>
+        <div>
+          <h1>思考蓝圈</h1>
+          <p class="subtitle">按住右键画圈解压 · 永不误关标签</p>
+        </div>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card site-card" id="siteCard">
+      <div class="site-info">
+        <span class="site-label">当前网站</span>
+        <span class="site-host" id="currentHost">检测中...</span>
+      </div>
+      <button id="toggleSiteBtn" class="btn-outline" type="button">在此暂停</button>
+    </section>
+
+    <section class="card">
+      <div class="row-label">
+        <span>线条颜色</span>
+        <span class="color-hex" id="colorHex">#1684FF</span>
+      </div>
+      <div class="swatches" id="swatches">
+        <button class="swatch" data-color="#1684FF" style="background:#1684FF" title="QQ 经典蓝"></button>
+        <button class="swatch" data-color="#00B8D9" style="background:#00B8D9" title="清爽青"></button>
+        <button class="swatch" data-color="#7C4DFF" style="background:#7C4DFF" title="思考紫"></button>
+        <button class="swatch" data-color="#10B981" style="background:#10B981" title="护眼绿"></button>
+        <button class="swatch" data-color="#FF6B4A" style="background:#FF6B4A" title="珊瑚橙"></button>
+        <label class="swatch custom-picker" title="自定义颜色">
+          <input type="color" id="customColor" value="#1684FF" />
+          <span>+</span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row-label">
+        <span>线条粗细</span>
+        <span class="value-badge" id="widthValue">4.8 px</span>
+      </div>
+      <input type="range" id="lineWidth" min="1.5" max="12" step="0.2" value="4.8" />
+
+      <div class="divider"></div>
+
+      <div class="row-label">
+        <span>轨迹模式</span>
+      </div>
+      <div class="segmented" id="modeGroup">
+        <button type="button" class="seg-btn" data-mode="classic">经典留痕（QQ 同款）</button>
+        <button type="button" class="seg-btn" data-mode="trail">流星拖尾</button>
+      </div>
+
+      <div class="fade-row" id="fadeRow">
+        <span>松手丝滑淡出</span>
+        <label class="switch small">
+          <input type="checkbox" id="fadeToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card sandbox-card">
+      <div class="sandbox-header">
+        <span>手感试画区</span>
+        <span class="hint">按住右键直接画圈试试</span>
+      </div>
+      <canvas id="sandboxCanvas" width="288" height="84"></canvas>
+    </section>
+
+    <footer class="footer">
+      提示：Chrome 空白新标签页与 chrome:// 页面受浏览器安全策略限制无法运行扩展。
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

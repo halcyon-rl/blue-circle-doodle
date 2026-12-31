@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "思考蓝圈 - 右键解压画线",
+  "version": "1.0.1",
+  "description": "专为思考时习惯按住右键画蓝线圈圈定制：1:1 复刻 QQ 浏览器丝滑蓝线，松手即消，彻底告别误关标签页。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "思考蓝圈设置",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
